@@ -369,6 +369,28 @@ every iteration. In the end, it rebuilds the path using parent
 pointers. The result is S -> A -> B -> D -> G with a total time of
 8 minutes."
 
+/*
+=====================================================================
+PART 4B: TIME AND SPACE COMPLEXITY
+=====================================================================
+
+(N = number of nodes, E = number of edges)
+
+TIME COMPLEXITY: O(N^2)
+- In every iteration, the code scans all N nodes to find the one with
+  the smallest f. It also scans N nodes to check the neighbours of
+  the selected node. There can be up to N iterations, so the total
+  is N x N = N^2.
+- If we use an adjacency list and a priority queue (min-heap), it
+  becomes O((N + E) log N).
+- Worst case for A* in general is O(b^d), where b = branching factor
+  and d = depth of the solution. A good heuristic brings it much
+  lower in practice.
+
+SPACE COMPLEXITY: O(N^2)
+- The adjacency matrix graph[N][N] takes N x N memory. The arrays g[],
+  h[], parent[] and closed[] take only O(N) each.
+- With an adjacency list, the space would be O(N + E).
 
 =====================================================================
 PART 5: VIVA QUESTIONS AND ANSWERS
